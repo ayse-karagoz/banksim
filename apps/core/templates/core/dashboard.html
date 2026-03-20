@@ -1,0 +1,100 @@
+{% extends "core/base.html" %}
+
+{% block title %}Dashboard | BankSim{% endblock %}
+
+{% block content %}
+<section class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+    <div class="space-y-6">
+        <div class="rounded-3xl bg-gradient-to-br from-emerald-900 via-emerald-700 to-teal-600 p-6 text-white shadow-lg">
+            <p class="text-sm uppercase tracking-[0.3em] text-emerald-100">Ana Hesap</p>
+            <h1 class="mt-3 text-3xl font-semibold">{{ request.user.get_full_name|default:request.user.username }}</h1>
+            <div id="balance-widget" class="mt-6">
+                {% include "transactions/partials/balance_widget.html" with balance_summary=balance_summary %}
+            </div>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a href="{% url 'transactions:transfer' %}" class="rounded-full bg-white/15 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/25">Transfer Yap</a>
+                <a href="{% url 'market:product_list' %}" class="rounded-full border border-white/30 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10">Market</a>
+            </div>
+        </div>
+
+        <div class="rounded-3xl bg-white p-6 shadow-sm">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-semibold">Son Islemler</h2>
+                <a href="{% url 'transactions:history' %}" class="text-sm font-medium text-emerald-700">Tumunu gor</a>
+            </div>
+            <div class="mt-4 overflow-hidden rounded-2xl border border-stone-200">
+                <table class="min-w-full divide-y divide-stone-200 text-sm">
+                    <thead class="bg-stone-50 text-left text-stone-500">
+                        <tr>
+                            <th class="px-4 py-3">Tip</th>
+                            <th class="px-4 py-3">Taraf</th>
+                            <th class="px-4 py-3">Tutar</th>
+                            <th class="px-4 py-3">Tarih</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-200 bg-white">
+                        {% for item in recent_transactions %}
+                            <tr>
+                                <td class="px-4 py-3">{{ item.get_transaction_type_display }}</td>
+                                <td class="px-4 py-3">
+                                    {% if item.sender_id == account.id %}
+                                        {{ item.receiver.profile.user.username }}
+                                    {% else %}
+                                        {{ item.sender.profile.user.username }}
+                                    {% endif %}
+                                </td>
+                                <td class="px-4 py-3">{{ item.amount }} {{ item.sender_currency }}</td>
+                                <td class="px-4 py-3">{{ item.created_at|date:"d.m.Y H:i" }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" class="px-4 py-6 text-center text-stone-500">Henuz islem yok.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="space-y-6">
+        <div class="rounded-3xl bg-white p-6 shadow-sm">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-semibold">Aktif Kurlar</h2>
+                <button
+                    class="rounded-full border border-stone-200 px-3 py-1 text-sm font-medium text-stone-700"
+                    hx-get="{% url 'transactions:rate_widget' %}"
+                    hx-target="#rate-widget"
+                >
+                    Yenile
+                </button>
+            </div>
+            <div id="rate-widget" class="mt-4">
+                {% include "transactions/partials/rate_widget.html" %}
+            </div>
+        </div>
+
+        <div class="rounded-3xl bg-white p-6 shadow-sm">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-semibold">Market Onerileri</h2>
+                <a href="{% url 'market:product_list' %}" class="text-sm font-medium text-emerald-700">Marketi ac</a>
+            </div>
+            <div class="mt-4 space-y-3">
+                {% for product in featured_products %}
+                    <div class="rounded-2xl border border-stone-200 p-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h3 class="font-medium">{{ product.name }}</h3>
+                                <p class="mt-1 text-sm text-stone-500">{{ product.description|default:"Portfoy icin hazir urun."|truncatechars:70 }}</p>
+                            </div>
+                            <span class="rounded-full bg-stone-100 px-3 py-1 text-sm">{{ product.price }} {{ product.currency }}</span>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-sm text-stone-500">Henuz urun eklenmedi.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

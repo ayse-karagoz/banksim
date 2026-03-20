@@ -1,0 +1,2 @@
+ACCOUNT_NUMBER_PREFIX = "TR"
+SYSTEM_USERNAME_PREFIX = "merchant-system"

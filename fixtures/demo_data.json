@@ -1,0 +1,381 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "!0nDXxTD2UfALPUDQauKD28QdlbUE9BPWpET0NYEv",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "merchant-system-try",
+    "first_name": "System",
+    "last_name": "TRY",
+    "email": "merchant-system-try@banksim.local",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-03-20T19:39:30.556Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "!r6Sx1D7VjMLkkuWdZGT1odktulYKkafvlEWE5Ygj",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "merchant-system-usd",
+    "first_name": "System",
+    "last_name": "USD",
+    "email": "merchant-system-usd@banksim.local",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-03-20T19:39:30.557Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$MA9EhefqPkZYkRltcAwmhH$nUNPIwCE2yVBPXQ3ckVz8uEgMNOGGA5wGdq/wlABYmw=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "ayse_demo",
+    "first_name": "Ayse",
+    "last_name": "Demo",
+    "email": "ayse@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-03-20T19:42:36.905Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$UULu9ZDZgSy4oVP632qwoY$sYnYoSH9iyqn20GL7NHQyv7VB62lSAOSWp9MWaDo7Zk=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "mike_demo",
+    "first_name": "Mike",
+    "last_name": "Demo",
+    "email": "mike@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-03-20T19:42:37.068Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$VwzIweec1IiNYQAUXwDMc1$BNGka0jspMfaBIuv+Wwch6FXqIlGbxhuhXXsj8KkZAw=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "admin_demo",
+    "first_name": "Admin",
+    "last_name": "Demo",
+    "email": "admin@example.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-03-20T19:42:37.233Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.userprofile",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "phone": "",
+    "address": "",
+    "avatar": "",
+    "created_at": "2026-03-20T19:39:30.556Z"
+  }
+},
+{
+  "model": "accounts.userprofile",
+  "pk": 2,
+  "fields": {
+    "user": 2,
+    "phone": "",
+    "address": "",
+    "avatar": "",
+    "created_at": "2026-03-20T19:39:30.558Z"
+  }
+},
+{
+  "model": "accounts.userprofile",
+  "pk": 3,
+  "fields": {
+    "user": 3,
+    "phone": "",
+    "address": "",
+    "avatar": "",
+    "created_at": "2026-03-20T19:42:37.066Z"
+  }
+},
+{
+  "model": "accounts.userprofile",
+  "pk": 4,
+  "fields": {
+    "user": 4,
+    "phone": "",
+    "address": "",
+    "avatar": "",
+    "created_at": "2026-03-20T19:42:37.232Z"
+  }
+},
+{
+  "model": "accounts.userprofile",
+  "pk": 5,
+  "fields": {
+    "user": 5,
+    "phone": "",
+    "address": "",
+    "avatar": "",
+    "created_at": "2026-03-20T19:42:37.401Z"
+  }
+},
+{
+  "model": "accounts.bankaccount",
+  "pk": 1,
+  "fields": {
+    "profile": 1,
+    "account_number": "TR6472891428866968",
+    "balance": "10498.00",
+    "base_currency": "TRY",
+    "is_active": true,
+    "is_system": true,
+    "created_at": "2026-03-20T19:39:30.556Z"
+  }
+},
+{
+  "model": "accounts.bankaccount",
+  "pk": 2,
+  "fields": {
+    "profile": 2,
+    "account_number": "TR7691637084074829",
+    "balance": "10000.00",
+    "base_currency": "USD",
+    "is_active": true,
+    "is_system": true,
+    "created_at": "2026-03-20T19:39:30.558Z"
+  }
+},
+{
+  "model": "accounts.bankaccount",
+  "pk": 3,
+  "fields": {
+    "profile": 3,
+    "account_number": "TR8994775364779679",
+    "balance": "9663.50",
+    "base_currency": "TRY",
+    "is_active": true,
+    "is_system": false,
+    "created_at": "2026-03-20T19:42:37.067Z"
+  }
+},
+{
+  "model": "accounts.bankaccount",
+  "pk": 4,
+  "fields": {
+    "profile": 4,
+    "account_number": "TR8690894708077190",
+    "balance": "9995.00",
+    "base_currency": "USD",
+    "is_active": true,
+    "is_system": false,
+    "created_at": "2026-03-20T19:42:37.232Z"
+  }
+},
+{
+  "model": "accounts.bankaccount",
+  "pk": 5,
+  "fields": {
+    "profile": 5,
+    "account_number": "TR9121636590327756",
+    "balance": "10000.00",
+    "base_currency": "TRY",
+    "is_active": true,
+    "is_system": false,
+    "created_at": "2026-03-20T19:42:37.402Z"
+  }
+},
+{
+  "model": "transactions.exchangerate",
+  "pk": 1,
+  "fields": {
+    "from_currency": "TRY",
+    "to_currency": "USD",
+    "rate": "0.030960",
+    "updated_at": "2026-03-20T19:42:37.402Z",
+    "is_active": true
+  }
+},
+{
+  "model": "transactions.exchangerate",
+  "pk": 2,
+  "fields": {
+    "from_currency": "USD",
+    "to_currency": "TRY",
+    "rate": "32.300000",
+    "updated_at": "2026-03-20T19:42:37.403Z",
+    "is_active": true
+  }
+},
+{
+  "model": "transactions.transaction",
+  "pk": 1,
+  "fields": {
+    "sender": 3,
+    "receiver": 4,
+    "amount": "323.00",
+    "received_amount": "10.00",
+    "sender_currency": "TRY",
+    "receiver_currency": "USD",
+    "applied_rate": "0.030960",
+    "transaction_type": "TRANSFER",
+    "status": "SUCCESS",
+    "description": "Demo TRY to USD transfer",
+    "reference_code": "4227528f-4413-4154-8265-84acde6034fe",
+    "created_at": "2026-03-20T19:42:37.406Z"
+  }
+},
+{
+  "model": "transactions.transaction",
+  "pk": 2,
+  "fields": {
+    "sender": 4,
+    "receiver": 3,
+    "amount": "15.00",
+    "received_amount": "484.50",
+    "sender_currency": "USD",
+    "receiver_currency": "TRY",
+    "applied_rate": "32.300000",
+    "transaction_type": "TRANSFER",
+    "status": "SUCCESS",
+    "description": "Demo USD to TRY transfer",
+    "reference_code": "721f2f2b-9065-42b2-bb3b-10120fb97377",
+    "created_at": "2026-03-20T19:42:37.408Z"
+  }
+},
+{
+  "model": "transactions.transaction",
+  "pk": 3,
+  "fields": {
+    "sender": 3,
+    "receiver": 1,
+    "amount": "498.00",
+    "received_amount": "498.00",
+    "sender_currency": "TRY",
+    "receiver_currency": "TRY",
+    "applied_rate": null,
+    "transaction_type": "PURCHASE",
+    "status": "SUCCESS",
+    "description": "Market checkout",
+    "reference_code": "579a1fbc-c696-42ec-b031-249bfe291b51",
+    "created_at": "2026-03-20T19:42:37.409Z"
+  }
+},
+{
+  "model": "market.product",
+  "pk": 1,
+  "fields": {
+    "name": "Wireless Mouse",
+    "description": "TRY priced office gear",
+    "price": "799.00",
+    "currency": "TRY",
+    "stock": 12,
+    "image": "",
+    "is_available": true,
+    "created_at": "2026-03-20T19:42:37.403Z"
+  }
+},
+{
+  "model": "market.product",
+  "pk": 2,
+  "fields": {
+    "name": "Notebook Set",
+    "description": "Desk essential bundle",
+    "price": "249.00",
+    "currency": "TRY",
+    "stock": 18,
+    "image": "",
+    "is_available": true,
+    "created_at": "2026-03-20T19:42:37.404Z"
+  }
+},
+{
+  "model": "market.product",
+  "pk": 3,
+  "fields": {
+    "name": "Coffee Voucher",
+    "description": "USD reward card",
+    "price": "12.00",
+    "currency": "USD",
+    "stock": 15,
+    "image": "",
+    "is_available": true,
+    "created_at": "2026-03-20T19:42:37.404Z"
+  }
+},
+{
+  "model": "market.product",
+  "pk": 4,
+  "fields": {
+    "name": "USB-C Hub",
+    "description": "Compact travel hub",
+    "price": "49.00",
+    "currency": "USD",
+    "stock": 8,
+    "image": "",
+    "is_available": true,
+    "created_at": "2026-03-20T19:42:37.404Z"
+  }
+},
+{
+  "model": "market.product",
+  "pk": 5,
+  "fields": {
+    "name": "Mechanical Keyboard",
+    "description": "Premium typing setup",
+    "price": "2999.00",
+    "currency": "TRY",
+    "stock": 5,
+    "image": "",
+    "is_available": true,
+    "created_at": "2026-03-20T19:42:37.405Z"
+  }
+},
+{
+  "model": "market.order",
+  "pk": 1,
+  "fields": {
+    "buyer": 3,
+    "total_amount": "498.00",
+    "currency": "TRY",
+    "status": "PAID",
+    "transaction": 3,
+    "created_at": "2026-03-20T19:42:37.409Z"
+  }
+},
+{
+  "model": "market.orderitem",
+  "pk": 1,
+  "fields": {
+    "order": 1,
+    "product": 2,
+    "quantity": 2,
+    "unit_price": "249.00",
+    "currency": "TRY"
+  }
+}
+]

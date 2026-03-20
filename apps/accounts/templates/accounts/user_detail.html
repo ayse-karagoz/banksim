@@ -1,0 +1,38 @@
+{% extends "core/base.html" %}
+
+{% block title %}Kullanici Detayi | BankSim{% endblock %}
+
+{% block content %}
+<div class="rounded-3xl bg-white p-6 shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-semibold">{{ user_obj.get_full_name|default:user_obj.username }}</h1>
+            <p class="mt-1 text-sm text-stone-500">{{ user_obj.email|default:"-" }}</p>
+        </div>
+        {% if request.user.is_staff %}
+            <div class="flex gap-3">
+                <a href="{% url 'accounts:user_edit' user_obj.pk %}" class="rounded-full border border-stone-200 px-4 py-2 text-sm font-medium text-stone-700">Duzenle</a>
+                <a href="{% url 'accounts:user_delete' user_obj.pk %}" class="rounded-full bg-rose-600 px-4 py-2 text-sm font-medium text-white">Sil</a>
+            </div>
+        {% endif %}
+    </div>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Hesap numarasi</p>
+            <p class="mt-2 text-lg font-semibold">{{ user_obj.profile.account.account_number }}</p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Bakiye</p>
+            <p class="mt-2 text-lg font-semibold">{{ user_obj.profile.account.balance }} {{ user_obj.profile.account.base_currency }}</p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Telefon</p>
+            <p class="mt-2 text-lg font-semibold">{{ user_obj.profile.phone|default:"-" }}</p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Adres</p>
+            <p class="mt-2 text-lg font-semibold whitespace-pre-line">{{ user_obj.profile.address|default:"-" }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

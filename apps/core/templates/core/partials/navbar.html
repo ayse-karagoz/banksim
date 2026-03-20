@@ -1,0 +1,34 @@
+<header class="border-b border-stone-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-6">
+            <a href="{% url 'core:dashboard' %}" class="text-xl font-semibold text-emerald-800">BankSim</a>
+            {% if request.user.is_authenticated %}
+                <nav class="hidden items-center gap-4 text-sm font-medium text-stone-600 md:flex">
+                    <a href="{% url 'core:dashboard' %}" class="transition hover:text-stone-900">Dashboard</a>
+                    <a href="{% url 'transactions:transfer' %}" class="transition hover:text-stone-900">Transfer</a>
+                    <a href="{% url 'transactions:history' %}" class="transition hover:text-stone-900">Islemler</a>
+                    <a href="{% url 'market:product_list' %}" class="transition hover:text-stone-900">Market</a>
+                    <a href="{% url 'accounts:profile' %}" class="transition hover:text-stone-900">Profil</a>
+                    {% if request.user.is_staff %}
+                        <a href="{% url 'accounts:user_list' %}" class="transition hover:text-stone-900">Kullanicilar</a>
+                        <a href="/admin/" class="transition hover:text-stone-900">Admin</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        </div>
+
+        <div class="flex items-center gap-3 text-sm">
+            {% if request.user.is_authenticated %}
+                <span class="hidden text-stone-500 sm:inline">{{ request.user.username }}</span>
+                <a href="{% url 'password_change' %}" class="rounded-full border border-stone-200 px-3 py-2 font-medium text-stone-700">Sifre</a>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="rounded-full bg-stone-900 px-4 py-2 font-medium text-white">Cikis</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="rounded-full border border-stone-200 px-3 py-2 font-medium text-stone-700">Giris</a>
+                <a href="{% url 'register' %}" class="rounded-full bg-emerald-700 px-4 py-2 font-medium text-white">Kayit Ol</a>
+            {% endif %}
+        </div>
+    </div>
+</header>

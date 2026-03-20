@@ -1,0 +1,48 @@
+{% extends "core/base.html" %}
+
+{% block title %}{{ product.name }} | BankSim{% endblock %}
+
+{% block content %}
+<div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+    <section class="rounded-3xl bg-white p-8 shadow-sm">
+        <h1 class="text-3xl font-semibold">{{ product.name }}</h1>
+        <p class="mt-4 text-stone-600">{{ product.description|default:"Bu urun aciklamasi admin panelinden guncellenebilir." }}</p>
+        <div class="mt-8 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl border border-stone-200 p-4">
+                <p class="text-sm text-stone-500">Fiyat</p>
+                <p class="mt-2 text-xl font-semibold">{{ product.price }} {{ product.currency }}</p>
+            </div>
+            <div class="rounded-2xl border border-stone-200 p-4">
+                <p class="text-sm text-stone-500">Stok</p>
+                <p class="mt-2 text-xl font-semibold">{{ product.stock }}</p>
+            </div>
+            <div class="rounded-2xl border border-stone-200 p-4">
+                <p class="text-sm text-stone-500">Durum</p>
+                <p class="mt-2 text-xl font-semibold">{% if product.is_available %}Aktif{% else %}Pasif{% endif %}</p>
+            </div>
+        </div>
+    </section>
+
+    <aside class="rounded-3xl bg-white p-8 shadow-sm">
+        <h2 class="text-2xl font-semibold">Sepete ekle</h2>
+        <form
+            method="post"
+            action="{% url 'market:add_to_cart' %}"
+            hx-post="{% url 'market:add_to_cart' %}"
+            hx-target="#cart-drawer"
+            class="mt-6 space-y-4"
+        >
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ product.pk }}">
+            <div>
+                <label class="mb-2 block text-sm font-medium text-stone-700" for="quantity">Adet</label>
+                <input type="number" name="quantity" id="quantity" min="1" value="1" class="w-full rounded-2xl border border-stone-300 px-4 py-3">
+            </div>
+            <button type="submit" class="rounded-full bg-stone-900 px-5 py-3 font-medium text-white">Sepete ekle</button>
+        </form>
+        <div id="cart-drawer" class="mt-6 rounded-2xl bg-stone-50 p-4">
+            <p class="text-sm text-stone-500">Ekledikten sonra market sayfasindan guncel sepeti gorebilirsiniz.</p>
+        </div>
+    </aside>
+</div>
+{% endblock %}

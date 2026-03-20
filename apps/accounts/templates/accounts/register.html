@@ -1,0 +1,32 @@
+{% extends "core/base.html" %}
+
+{% block title %}Kayit Ol | BankSim{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl rounded-3xl bg-white p-8 shadow-sm">
+    <h1 class="text-3xl font-semibold">Yeni hesap olustur</h1>
+    <p class="mt-2 text-sm text-stone-500">V1 icin tek hesap, TRY veya USD ana para birimi ile acilir.</p>
+    <form method="post" class="mt-8 grid gap-4 md:grid-cols-2">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="{% if field.name == 'password1' or field.name == 'password2' %}md:col-span-2{% endif %}">
+                <label class="mb-2 block text-sm font-medium text-stone-700" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <p class="mt-1 text-xs text-stone-500">{{ field.help_text|safe }}</p>
+                {% endif %}
+                {% for error in field.errors %}
+                    <p class="mt-1 text-sm text-rose-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        {% for error in form.non_field_errors %}
+            <p class="md:col-span-2 text-sm text-rose-600">{{ error }}</p>
+        {% endfor %}
+        <div class="md:col-span-2 flex items-center justify-between pt-4">
+            <a href="{% url 'login' %}" class="text-sm font-medium text-stone-500">Zaten hesabin var mi?</a>
+            <button type="submit" class="rounded-full bg-emerald-700 px-5 py-3 font-medium text-white">Kaydol</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

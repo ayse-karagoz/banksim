@@ -1,0 +1,21 @@
+input,
+select,
+textarea {
+    width: 100%;
+    border-radius: 1rem;
+    border: 1px solid rgb(214 211 209);
+    background: white;
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid rgb(16 185 129 / 0.35);
+    outline-offset: 1px;
+}
+
+table {
+    border-collapse: collapse;
+}

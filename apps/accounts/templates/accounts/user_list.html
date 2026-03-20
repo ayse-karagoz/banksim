@@ -1,0 +1,40 @@
+{% extends "core/base.html" %}
+
+{% block title %}Kullanicilar | BankSim{% endblock %}
+
+{% block content %}
+<div class="rounded-3xl bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-semibold">Kullanici Yonetimi</h1>
+        <a href="/admin/auth/user/add/" class="rounded-full bg-emerald-700 px-4 py-2 text-sm font-medium text-white">Admin'den yeni kullanici</a>
+    </div>
+    <div class="mt-6 overflow-hidden rounded-2xl border border-stone-200">
+        <table class="min-w-full divide-y divide-stone-200 text-sm">
+            <thead class="bg-stone-50 text-left text-stone-500">
+                <tr>
+                    <th class="px-4 py-3">Kullanici</th>
+                    <th class="px-4 py-3">Hesap</th>
+                    <th class="px-4 py-3">Bakiye</th>
+                    <th class="px-4 py-3">Durum</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 bg-white">
+                {% for user_obj in users %}
+                    <tr>
+                        <td class="px-4 py-3">
+                            <a href="{% url 'accounts:user_detail' user_obj.pk %}" class="font-medium text-emerald-700">{{ user_obj.username }}</a>
+                        </td>
+                        <td class="px-4 py-3">{{ user_obj.profile.account.account_number }}</td>
+                        <td class="px-4 py-3">{{ user_obj.profile.account.balance }} {{ user_obj.profile.account.base_currency }}</td>
+                        <td class="px-4 py-3">{% if user_obj.is_active %}Aktif{% else %}Pasif{% endif %}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-4 py-6 text-center text-stone-500">Goruntulenecek kullanici yok.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

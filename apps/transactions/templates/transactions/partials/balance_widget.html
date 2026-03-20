@@ -1,0 +1,10 @@
+<div class="space-y-3">
+    <p class="text-sm text-emerald-100">Hesabiniz: {{ balance_summary.account_number }}</p>
+    <p class="text-4xl font-semibold">{{ balance_summary.base_balance }} {{ balance_summary.base_currency }}</p>
+    {% if balance_summary.converted_balance %}
+        <p class="text-lg text-emerald-100">≈ {{ balance_summary.converted_balance }} {{ balance_summary.converted_currency }}</p>
+        <p class="text-sm text-emerald-200">Kur: {{ balance_summary.applied_rate }}</p>
+    {% else %}
+        <p class="text-sm text-emerald-200">Karsi para birimi gostergesi icin aktif kur bulunamadi.</p>
+    {% endif %}
+</div>

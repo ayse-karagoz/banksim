@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+
+{% block title %}Checkout | BankSim{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl rounded-3xl bg-white p-8 shadow-sm">
+    <h1 class="text-3xl font-semibold">Checkout</h1>
+    <p class="mt-2 text-sm text-stone-500">Odeme tek transaction icinde gerceklesir; stok ve bakiye birlikte guncellenir.</p>
+    <div class="mt-8">
+        {% include "market/partials/cart_summary.html" with cart=cart %}
+    </div>
+    {% if not cart.is_empty %}
+        <form method="post" class="mt-6">
+            {% csrf_token %}
+            <button type="submit" class="rounded-full bg-emerald-700 px-5 py-3 font-medium text-white">Odeme yap</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

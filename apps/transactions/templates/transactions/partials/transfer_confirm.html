@@ -1,0 +1,52 @@
+{% if form.non_field_errors or form.errors %}
+    <div class="rounded-3xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-700">
+        <h2 class="text-xl font-semibold">Onizleme olusturulamadi</h2>
+        <ul class="mt-3 space-y-2">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% elif preview %}
+    <div class="rounded-3xl border border-emerald-200 bg-emerald-50 p-6">
+        <h2 class="text-2xl font-semibold text-emerald-900">Transfer onayi</h2>
+        <dl class="mt-6 space-y-3 text-sm text-emerald-900">
+            <div class="flex items-center justify-between gap-4">
+                <dt>Gonderen</dt>
+                <dd class="font-semibold">{{ request.user.profile.account.account_number }}</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+                <dt>Alici</dt>
+                <dd class="font-semibold">{{ receiver_account.account_number }}</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+                <dt>Gonderilecek</dt>
+                <dd class="font-semibold">{{ preview.amount }} {{ preview.sender_currency }}</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+                <dt>Alicinin alacagi</dt>
+                <dd class="font-semibold">{{ preview.received_amount }} {{ preview.receiver_currency }}</dd>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+                <dt>Kur</dt>
+                <dd class="font-semibold">{{ preview.applied_rate|default:"Ayni para birimi" }}</dd>
+            </div>
+        </dl>
+        <form method="post" action="{% url 'transactions:transfer' %}" class="mt-6">
+            {% csrf_token %}
+            <input type="hidden" name="recipient_account_number" value="{{ form.cleaned_data.recipient_account_number }}">
+            <input type="hidden" name="amount" value="{{ form.cleaned_data.amount }}">
+            <input type="hidden" name="description" value="{{ form.cleaned_data.description }}">
+            <button type="submit" class="rounded-full bg-emerald-700 px-5 py-3 font-medium text-white">Transferi onayla</button>
+        </form>
+    </div>
+{% else %}
+    <div class="rounded-3xl bg-white p-2">
+        <p class="text-sm text-stone-500">Transfer detaylari burada gosterilecek.</p>
+    </div>
+{% endif %}

@@ -1,0 +1,53 @@
+{% extends "core/base.html" %}
+
+{% block title %}Siparis #{{ order.pk }} | BankSim{% endblock %}
+
+{% block content %}
+<div class="rounded-3xl bg-white p-8 shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+            <h1 class="text-3xl font-semibold">Siparis #{{ order.pk }}</h1>
+            <p class="mt-2 text-sm text-stone-500">{{ order.created_at|date:"d.m.Y H:i" }}</p>
+        </div>
+        <span class="rounded-full bg-stone-100 px-4 py-2 text-sm font-medium">{{ order.get_status_display }}</span>
+    </div>
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Toplam</p>
+            <p class="mt-2 text-xl font-semibold">{{ order.total_amount }} {{ order.currency }}</p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Bagli transaction</p>
+            <p class="mt-2 text-xl font-semibold">
+                {% if order.transaction %}
+                    <a href="{% url 'transactions:detail' order.transaction.reference_code %}" class="text-emerald-700">{{ order.transaction.reference_code|truncatechars:12 }}</a>
+                {% else %}
+                    -
+                {% endif %}
+            </p>
+        </div>
+    </div>
+    <div class="mt-8 overflow-hidden rounded-2xl border border-stone-200">
+        <table class="min-w-full divide-y divide-stone-200 text-sm">
+            <thead class="bg-stone-50 text-left text-stone-500">
+                <tr>
+                    <th class="px-4 py-3">Urun</th>
+                    <th class="px-4 py-3">Adet</th>
+                    <th class="px-4 py-3">Birim fiyat</th>
+                    <th class="px-4 py-3">Para birimi</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 bg-white">
+                {% for item in order.items.all %}
+                    <tr>
+                        <td class="px-4 py-3">{{ item.product.name }}</td>
+                        <td class="px-4 py-3">{{ item.quantity }}</td>
+                        <td class="px-4 py-3">{{ item.unit_price }}</td>
+                        <td class="px-4 py-3">{{ item.currency }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "core/base.html" %}
+
+{% block title %}Islem Detayi | BankSim{% endblock %}
+
+{% block content %}
+<div class="rounded-3xl bg-white p-8 shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+            <h1 class="text-3xl font-semibold">Islem detayi</h1>
+            <p class="mt-2 text-sm text-stone-500">{{ transaction_obj.reference_code }}</p>
+        </div>
+        <span class="rounded-full bg-stone-100 px-4 py-2 text-sm font-medium">{{ transaction_obj.get_status_display }}</span>
+    </div>
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Tip</p>
+            <p class="mt-2 text-lg font-semibold">{{ transaction_obj.get_transaction_type_display }}</p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Yon</p>
+            <p class="mt-2 text-lg font-semibold">{{ direction }}</p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Gonderen</p>
+            <p class="mt-2 text-lg font-semibold">{{ transaction_obj.sender.account_number }}</p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Alici</p>
+            <p class="mt-2 text-lg font-semibold">{{ transaction_obj.receiver.account_number }}</p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Dusulen tutar</p>
+            <p class="mt-2 text-lg font-semibold">{{ transaction_obj.amount }} {{ transaction_obj.sender_currency }}</p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Alinan tutar</p>
+            <p class="mt-2 text-lg font-semibold">{{ transaction_obj.received_amount }} {{ transaction_obj.receiver_currency }}</p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Karsi taraf</p>
+            <p class="mt-2 text-lg font-semibold">{{ counterparty.profile.user.username }}</p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 p-4">
+            <p class="text-sm text-stone-500">Kur snapshot</p>
+            <p class="mt-2 text-lg font-semibold">{{ transaction_obj.applied_rate|default:"-" }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

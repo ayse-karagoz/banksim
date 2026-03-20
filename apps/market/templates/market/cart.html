@@ -1,0 +1,9 @@
+{% extends "core/base.html" %}
+
+{% block title %}Sepet | BankSim{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl rounded-3xl bg-white p-6 shadow-sm">
+    {% include "market/partials/cart_summary.html" with cart=cart %}
+</div>
+{% endblock %}

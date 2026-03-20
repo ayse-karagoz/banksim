@@ -1,0 +1,42 @@
+{% extends "core/base.html" %}
+
+{% block title %}Transfer | BankSim{% endblock %}
+
+{% block content %}
+<div class="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
+    <section class="rounded-3xl bg-white p-8 shadow-sm">
+        <h1 class="text-3xl font-semibold">Yeni transfer</h1>
+        <p class="mt-2 text-sm text-stone-500">Onay ekraninda kur ve alinacak tutar bilgisi gosterilir.</p>
+        <form
+            method="post"
+            action="{% url 'transactions:transfer' %}"
+            hx-post="{% url 'transactions:transfer_confirm' %}"
+            hx-target="#transfer-preview"
+            class="mt-8 space-y-4"
+        >
+            {% csrf_token %}
+            {% for field in form %}
+                <div>
+                    <label class="mb-2 block text-sm font-medium text-stone-700" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <p class="mt-1 text-sm text-rose-600">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <p class="text-sm text-rose-600">{{ error }}</p>
+            {% endfor %}
+            <div class="flex flex-wrap gap-3 pt-4">
+                <button type="submit" class="rounded-full bg-stone-900 px-5 py-3 font-medium text-white">Onizleme goster</button>
+                <a href="{% url 'transactions:history' %}" class="rounded-full border border-stone-200 px-5 py-3 font-medium text-stone-700">Islem gecmisi</a>
+            </div>
+        </form>
+    </section>
+
+    <aside id="transfer-preview" class="rounded-3xl bg-white p-8 shadow-sm">
+        <h2 class="text-2xl font-semibold">Transfer onayi</h2>
+        <p class="mt-4 text-sm text-stone-500">Formu doldurup onizleme aldiginizda detaylar burada gosterilecek.</p>
+    </aside>
+</div>
+{% endblock %}

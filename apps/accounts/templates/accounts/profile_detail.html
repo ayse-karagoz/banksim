@@ -1,0 +1,52 @@
+{% extends "core/base.html" %}
+
+{% block title %}Profil | BankSim{% endblock %}
+
+{% block content %}
+<div class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+    <section class="rounded-3xl bg-white p-6 shadow-sm">
+        <h1 class="text-2xl font-semibold">Profil</h1>
+        <dl class="mt-6 space-y-4 text-sm">
+            <div>
+                <dt class="text-stone-500">Kullanici adi</dt>
+                <dd class="font-medium">{{ user_obj.username }}</dd>
+            </div>
+            <div>
+                <dt class="text-stone-500">E-posta</dt>
+                <dd class="font-medium">{{ user_obj.email|default:"-" }}</dd>
+            </div>
+            <div>
+                <dt class="text-stone-500">Telefon</dt>
+                <dd class="font-medium">{{ user_obj.profile.phone|default:"-" }}</dd>
+            </div>
+            <div>
+                <dt class="text-stone-500">Adres</dt>
+                <dd class="font-medium whitespace-pre-line">{{ user_obj.profile.address|default:"-" }}</dd>
+            </div>
+        </dl>
+        <a href="{% url 'accounts:profile_edit' %}" class="mt-6 inline-flex rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white">Profili duzenle</a>
+    </section>
+
+    <section class="rounded-3xl bg-white p-6 shadow-sm">
+        <h2 class="text-2xl font-semibold">Banka hesabi</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-stone-200 p-4">
+                <p class="text-sm text-stone-500">Hesap numarasi</p>
+                <p class="mt-2 text-lg font-semibold">{{ user_obj.profile.account.account_number }}</p>
+            </div>
+            <div class="rounded-2xl border border-stone-200 p-4">
+                <p class="text-sm text-stone-500">Ana para birimi</p>
+                <p class="mt-2 text-lg font-semibold">{{ user_obj.profile.account.base_currency }}</p>
+            </div>
+            <div class="rounded-2xl border border-stone-200 p-4">
+                <p class="text-sm text-stone-500">Bakiye</p>
+                <p class="mt-2 text-lg font-semibold">{{ user_obj.profile.account.balance }} {{ user_obj.profile.account.base_currency }}</p>
+            </div>
+            <div class="rounded-2xl border border-stone-200 p-4">
+                <p class="text-sm text-stone-500">Durum</p>
+                <p class="mt-2 text-lg font-semibold">{% if user_obj.profile.account.is_active %}Aktif{% else %}Pasif{% endif %}</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

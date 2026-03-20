@@ -1,0 +1,10 @@
+<div class="space-y-3">
+    {% for rate in rates %}
+        <div class="flex items-center justify-between rounded-2xl border border-stone-200 px-4 py-3 text-sm">
+            <span>{{ rate.from_currency }} → {{ rate.to_currency }}</span>
+            <span class="font-semibold">{{ rate.rate }}</span>
+        </div>
+    {% empty %}
+        <p class="text-sm text-stone-500">Aktif kur bulunmuyor.</p>
+    {% endfor %}
+</div>
